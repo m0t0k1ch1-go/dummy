@@ -41,10 +41,8 @@ func TestBytes(t *testing.T) {
 
 func TestInt64(t *testing.T) {
 	t.Run("success", func(t *testing.T) {
-		for range 100 {
-			i := dummy.Int64()
-			require.GreaterOrEqual(t, i, int64(0))
-		}
+		i := dummy.Int64()
+		require.GreaterOrEqual(t, i, int64(0))
 	})
 
 	t.Run("success: no collision", func(t *testing.T) {

@@ -2,8 +2,8 @@ package dummy
 
 import (
 	"crypto/rand"
-	"encoding/binary"
 	"math/big"
+	mathrand "math/rand/v2"
 	"strings"
 
 	ethcommon "github.com/ethereum/go-ethereum/common"
@@ -21,7 +21,7 @@ func Bytes(n int) []byte {
 
 // Int64 returns a random non-negative int64.
 func Int64() int64 {
-	return int64(binary.BigEndian.Uint64(Bytes(8)) >> 1)
+	return mathrand.Int64()
 }
 
 // String returns a random string consisting only of letters and digits.
