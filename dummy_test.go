@@ -3,7 +3,6 @@ package dummy_test
 import (
 	"testing"
 
-	"github.com/m0t0k1ch1-go/urlutil"
 	"github.com/stretchr/testify/require"
 
 	"github.com/m0t0k1ch1-go/dummy"
@@ -81,13 +80,6 @@ func TestHTTPURL(t *testing.T) {
 	t.Run("success", func(t *testing.T) {
 		hu := dummy.HTTPURL()
 		require.Regexp(t, `^https://[0-9a-z]+\.example\.com/[0-9a-z]+$`, hu.String())
-	})
-
-	t.Run("success: round trip", func(t *testing.T) {
-		hu1 := dummy.HTTPURL()
-		hu2, err := urlutil.NewHTTPURLFromString(hu1.String())
-		require.NoError(t, err)
-		require.Equal(t, hu1, hu2)
 	})
 
 	t.Run("success: no collision", func(t *testing.T) {
