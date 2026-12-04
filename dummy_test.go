@@ -10,7 +10,7 @@ import (
 )
 
 func TestBytes(t *testing.T) {
-	t.Run("length", func(t *testing.T) {
+	t.Run("success", func(t *testing.T) {
 		tcs := []struct {
 			name string
 			in   int
@@ -33,53 +33,66 @@ func TestBytes(t *testing.T) {
 		}
 	})
 
-	t.Run("uniqueness", func(t *testing.T) {
-		require.NotEqual(t, dummy.Bytes(32), dummy.Bytes(32))
+	t.Run("success: no collision", func(t *testing.T) {
+		b1 := dummy.Bytes(32)
+		b2 := dummy.Bytes(32)
+		require.NotEqual(t, b1, b2)
 	})
 }
 
 func TestString(t *testing.T) {
-	t.Run("characters", func(t *testing.T) {
-		require.Regexp(t, `^[0-9A-Za-z]+$`, dummy.String())
+	t.Run("success", func(t *testing.T) {
+		s := dummy.String()
+		require.Regexp(t, `^[0-9A-Za-z]+$`, s)
 	})
 
-	t.Run("uniqueness", func(t *testing.T) {
-		require.NotEqual(t, dummy.String(), dummy.String())
+	t.Run("success: no collision", func(t *testing.T) {
+		s1 := dummy.String()
+		s2 := dummy.String()
+		require.NotEqual(t, s1, s2)
 	})
 }
 
 func TestEthAddress(t *testing.T) {
-	t.Run("uniqueness", func(t *testing.T) {
-		require.NotEqual(t, dummy.EthAddress(), dummy.EthAddress())
+	t.Run("success: no collision", func(t *testing.T) {
+		a1 := dummy.EthAddress()
+		a2 := dummy.EthAddress()
+		require.NotEqual(t, a1, a2)
 	})
 }
 
 func TestEthHash(t *testing.T) {
-	t.Run("uniqueness", func(t *testing.T) {
-		require.NotEqual(t, dummy.EthHash(), dummy.EthHash())
+	t.Run("success: no collision", func(t *testing.T) {
+		h1 := dummy.EthHash()
+		h2 := dummy.EthHash()
+		require.NotEqual(t, h1, h2)
 	})
 }
 
 func TestUint256(t *testing.T) {
-	t.Run("uniqueness", func(t *testing.T) {
-		require.NotEqual(t, dummy.Uint256().String(), dummy.Uint256().String())
+	t.Run("success: no collision", func(t *testing.T) {
+		x1 := dummy.Uint256()
+		x2 := dummy.Uint256()
+		require.NotEqual(t, x1.String(), x2.String())
 	})
 }
 
 func TestHTTPURL(t *testing.T) {
-	t.Run("format", func(t *testing.T) {
-		require.Regexp(t, `^https://[0-9a-z]+\.example\.com/[0-9a-z]+$`, dummy.HTTPURL().String())
-	})
-
-	t.Run("round trip", func(t *testing.T) {
+	t.Run("success", func(t *testing.T) {
 		hu := dummy.HTTPURL()
-
-		parsed, err := urlutil.NewHTTPURLFromString(hu.String())
-		require.NoError(t, err)
-		require.Equal(t, hu, parsed)
+		require.Regexp(t, `^https://[0-9a-z]+\.example\.com/[0-9a-z]+$`, hu.String())
 	})
 
-	t.Run("uniqueness", func(t *testing.T) {
-		require.NotEqual(t, dummy.HTTPURL(), dummy.HTTPURL())
+	t.Run("success: round trip", func(t *testing.T) {
+		hu1 := dummy.HTTPURL()
+		hu2, err := urlutil.NewHTTPURLFromString(hu1.String())
+		require.NoError(t, err)
+		require.Equal(t, hu1, hu2)
+	})
+
+	t.Run("success: no collision", func(t *testing.T) {
+		hu1 := dummy.HTTPURL()
+		hu2 := dummy.HTTPURL()
+		require.NotEqual(t, hu1.String(), hu2.String())
 	})
 }
