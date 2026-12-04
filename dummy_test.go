@@ -16,11 +16,11 @@ func TestBytes(t *testing.T) {
 			in   int
 		}{
 			{
-				"zero",
+				"length: zero",
 				0,
 			},
 			{
-				"positive",
+				"length: positive",
 				32,
 			},
 		}
