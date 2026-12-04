@@ -10,7 +10,7 @@ import (
 	"github.com/m0t0k1ch1-go/urlutil"
 )
 
-// Bytes returns n random bytes.
+// Bytes returns a random []byte of length n.
 func Bytes(n int) []byte {
 	b := make([]byte, n)
 	rand.Read(b)
@@ -44,8 +44,7 @@ func Uint256() bigutil.Uint256 {
 	return bigutil.MustNewUint256(new(big.Int).SetBytes(Bytes(32)))
 }
 
-// HTTPURL returns a random [urlutil.HTTPURL].
-// It is of the form https://<random lowercase letters and digits>.example.com.
+// HTTPURL returns a random [urlutil.HTTPURL] of the form https://<random lowercase letters and digits>.example.com.
 func HTTPURL() urlutil.HTTPURL {
 	return urlutil.MustNewHTTPURLFromString("https://" + strings.ToLower(rand.Text()) + ".example.com")
 }
