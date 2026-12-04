@@ -1,8 +1,9 @@
 package dummy
 
 import (
-	"crypto/rand"
+	crand "crypto/rand"
 	"math/big"
+	mrand "math/rand/v2"
 	"strings"
 
 	ethcommon "github.com/ethereum/go-ethereum/common"
@@ -13,20 +14,25 @@ import (
 // Bytes returns a random []byte of length n.
 func Bytes(n int) []byte {
 	b := make([]byte, n)
-	rand.Read(b)
+	crand.Read(b)
 
 	return b
 }
 
+// Int64 returns a random non-negative int64.
+func Int64() int64 {
+	return mrand.Int64()
+}
+
 // String returns a random string consisting only of letters and digits.
 func String() string {
-	return rand.Text()
+	return crand.Text()
 }
 
 // EthAddress returns a random [ethcommon.Address].
 func EthAddress() ethcommon.Address {
 	var a ethcommon.Address
-	rand.Read(a[:])
+	crand.Read(a[:])
 
 	return a
 }
@@ -34,7 +40,7 @@ func EthAddress() ethcommon.Address {
 // EthHash returns a random [ethcommon.Hash].
 func EthHash() ethcommon.Hash {
 	var h ethcommon.Hash
-	rand.Read(h[:])
+	crand.Read(h[:])
 
 	return h
 }
@@ -46,5 +52,5 @@ func Uint256() bigutil.Uint256 {
 
 // HTTPURL returns a random [urlutil.HTTPURL] of the form https://<random lowercase letters and digits>.example.com/<random lowercase letters and digits>.
 func HTTPURL() urlutil.HTTPURL {
-	return urlutil.MustNewHTTPURLFromString(strings.ToLower("https://" + rand.Text() + ".example.com/" + rand.Text()))
+	return urlutil.MustNewHTTPURLFromString(strings.ToLower("https://" + crand.Text() + ".example.com/" + crand.Text()))
 }

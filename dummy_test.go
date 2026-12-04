@@ -39,6 +39,19 @@ func TestBytes(t *testing.T) {
 	})
 }
 
+func TestInt64(t *testing.T) {
+	t.Run("success", func(t *testing.T) {
+		i := dummy.Int64()
+		require.GreaterOrEqual(t, i, int64(0))
+	})
+
+	t.Run("success: no collision", func(t *testing.T) {
+		i1 := dummy.Int64()
+		i2 := dummy.Int64()
+		require.NotEqual(t, i1, i2)
+	})
+}
+
 func TestString(t *testing.T) {
 	t.Run("success", func(t *testing.T) {
 		s := dummy.String()
