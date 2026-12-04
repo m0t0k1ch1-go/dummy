@@ -44,7 +44,7 @@ func Uint256() bigutil.Uint256 {
 	return bigutil.MustNewUint256(new(big.Int).SetBytes(Bytes(32)))
 }
 
-// HTTPURL returns a random [urlutil.HTTPURL] of the form https://<random lowercase letters and digits>.example.com.
+// HTTPURL returns a random [urlutil.HTTPURL] of the form https://<random lowercase letters and digits>.example.com/<random lowercase letters and digits>.
 func HTTPURL() urlutil.HTTPURL {
-	return urlutil.MustNewHTTPURLFromString("https://" + strings.ToLower(rand.Text()) + ".example.com")
+	return urlutil.MustNewHTTPURLFromString(strings.ToLower("https://" + rand.Text() + ".example.com/" + rand.Text()))
 }

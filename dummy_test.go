@@ -68,7 +68,7 @@ func TestUint256(t *testing.T) {
 
 func TestHTTPURL(t *testing.T) {
 	t.Run("format", func(t *testing.T) {
-		require.Regexp(t, `^https://[0-9a-z]+\.example\.com$`, dummy.HTTPURL().String())
+		require.Regexp(t, `^https://[0-9a-z]+\.example\.com/[0-9a-z]+$`, dummy.HTTPURL().String())
 	})
 
 	t.Run("round trip", func(t *testing.T) {
