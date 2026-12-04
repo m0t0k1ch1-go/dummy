@@ -2,6 +2,7 @@ package dummy
 
 import (
 	"crypto/rand"
+	"encoding/binary"
 	"math/big"
 	"strings"
 
@@ -16,6 +17,11 @@ func Bytes(n int) []byte {
 	rand.Read(b)
 
 	return b
+}
+
+// Int64 returns a random non-negative int64.
+func Int64() int64 {
+	return int64(binary.BigEndian.Uint64(Bytes(8)) >> 1)
 }
 
 // String returns a random string consisting only of letters and digits.
