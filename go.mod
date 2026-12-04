@@ -7,7 +7,7 @@ toolchain go1.27.4
 require (
 	github.com/ethereum/go-ethereum v1.17.11
 	github.com/m0t0k1ch1-go/bigutil/v3 v3.17.0
-	github.com/m0t0k1ch1-go/urlutil v1.11.0
+	github.com/m0t0k1ch1-go/urlutil v1.12.0
 	github.com/stretchr/testify v1.12.1
 )
 
