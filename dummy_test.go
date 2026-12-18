@@ -1,6 +1,7 @@
 package dummy_test
 
 import (
+	"strconv"
 	"testing"
 
 	"github.com/stretchr/testify/require"
@@ -99,5 +100,35 @@ func TestHTTPURL(t *testing.T) {
 		hu1 := dummy.HTTPURL()
 		hu2 := dummy.HTTPURL()
 		require.NotEqual(t, hu1.String(), hu2.String())
+	})
+}
+
+func TestLatitude(t *testing.T) {
+	t.Run("success", func(t *testing.T) {
+		lat := dummy.Latitude()
+		require.Greater(t, lat, -90.0)
+		require.Less(t, lat, 90.0)
+		require.Regexp(t, `^-?[0-9]+(\.[0-9]{1,6})?$`, strconv.FormatFloat(lat, 'f', -1, 64))
+	})
+
+	t.Run("success: no collision", func(t *testing.T) {
+		lat1 := dummy.Latitude()
+		lat2 := dummy.Latitude()
+		require.NotEqual(t, lat1, lat2)
+	})
+}
+
+func TestLongitude(t *testing.T) {
+	t.Run("success", func(t *testing.T) {
+		lng := dummy.Longitude()
+		require.Greater(t, lng, -180.0)
+		require.Less(t, lng, 180.0)
+		require.Regexp(t, `^-?[0-9]+(\.[0-9]{1,6})?$`, strconv.FormatFloat(lng, 'f', -1, 64))
+	})
+
+	t.Run("success: no collision", func(t *testing.T) {
+		lng1 := dummy.Longitude()
+		lng2 := dummy.Longitude()
+		require.NotEqual(t, lng1, lng2)
 	})
 }
