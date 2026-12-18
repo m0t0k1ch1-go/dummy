@@ -54,3 +54,21 @@ func Uint256() bigutil.Uint256 {
 func HTTPURL() urlutil.HTTPURL {
 	return urlutil.MustNewHTTPURLFromString(strings.ToLower("https://" + crand.Text() + ".example.com/" + crand.Text()))
 }
+
+// Latitude returns a random latitude in degrees, greater than -90 and less than 90, with at most 6 decimal places.
+func Latitude() float64 {
+	return degrees(90)
+}
+
+// Longitude returns a random longitude in degrees, greater than -180 and less than 180, with at most 6 decimal places.
+func Longitude() float64 {
+	return degrees(180)
+}
+
+// degrees returns a random value in degrees, greater than -limit and less than limit, with at most 6 decimal places.
+func degrees(limit int) float64 {
+	// Draw an integer number of microdegrees, so that the bounds are exact and the result has at most 6 decimal places.
+	n := limit*1_000_000 - 1
+
+	return float64(mrand.IntN(2*n+1)-n) / 1_000_000
+}
